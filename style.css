@@ -231,3 +231,14 @@ footer.site .legal{margin-top:30px;padding-top:20px;border-top:1px solid var(--l
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .float.a{animation:bob 5s ease-in-out infinite}.float.b{animation:bob 6s .8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
+/* ---------- celular: cabecalho limpo, sem menu fixo, WhatsApp so o icone ---------- */
+@media(max-width:700px){
+  header.top{position:static;backdrop-filter:none}
+  header.top .wrap{height:64px}
+  html{scroll-padding-top:12px}
+  .logo span{display:none}
+  .logo .mark{height:42px}
+  .wa{font-size:0;gap:0;width:58px;height:58px;padding:0;border-radius:50%}
+  .wa .ico{width:30px;height:30px}
+}
