@@ -1,15 +1,6 @@
 (function () {
   var WA = "5521984198884";
 
-  /* ---- animacao ao rolar ---- */
-  var els = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && els.length) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    els.forEach(function (el) { io.observe(el); });
-  } else { els.forEach(function (el) { el.classList.add("in"); }); }
-
   /* ---- contadores ---- */
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-count]").forEach(function (el) {

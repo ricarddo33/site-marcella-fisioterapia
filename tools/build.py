@@ -115,7 +115,7 @@ def img_tag(name, alt, cls="", lazy=True, extra=""):
     w, h = dims(name)
     return (f'<img src="{{P}}imagens/{name}" alt="{escape(alt)}" width="{w}" height="{h}"'
             f'{" class=" + chr(34) + cls + chr(34) if cls else ""}'
-            f'{" loading=" + chr(34) + "lazy" + chr(34) + " decoding=" + chr(34) + "async" + chr(34) if lazy else " fetchpriority=" + chr(34) + "high" + chr(34)} {extra}>')
+            f'{" decoding=" + chr(34) + "async" + chr(34) if lazy else " fetchpriority=" + chr(34) + "high" + chr(34)} {extra}>')
 
 
 # ---------------------------------------------------------------- layout
@@ -184,7 +184,7 @@ def footer():
   <div class="wrap">
     <div class="cols">
       <div>
-        <img class="flogo" src="{{P}}imagens/logo-horizontal-escuro.png" alt="{NAME}, fisioterapeuta" width="806" height="260" loading="lazy">
+        <img class="flogo" src="{{P}}imagens/logo-horizontal-escuro.png" alt="{NAME}, fisioterapeuta" width="806" height="260" decoding="async">
         <p>Fisioterapeuta. Fisioterapia domiciliar para idosos na Zona Sul do Rio de Janeiro.<br>{CREFITO}</p>
       </div>
       <div>

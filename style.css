@@ -223,15 +223,12 @@ footer.site .legal{margin-top:30px;padding-top:20px;border-top:1px solid var(--l
 .wa:hover{background:#188a45}
 
 /* ---------- animacoes ---------- */
-.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.in{opacity:1;transform:none}
-.js .reveal.d1{transition-delay:.08s}.js .reveal.d2{transition-delay:.16s}.js .reveal.d3{transition-delay:.24s}.js .reveal.d4{transition-delay:.32s}
 .hero .wrap>div:first-child{animation:rise .8s ease-out both}
 .portrait-wrap{animation:rise 1s .15s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .float.a{animation:bob 5s ease-in-out infinite}.float.b{animation:bob 6s .8s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* ---------- celular: cabecalho limpo, sem menu fixo, WhatsApp so o icone ---------- */
 @media(max-width:700px){
