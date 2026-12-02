@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /imagens/originais/
+
+Sitemap: https://ricarddo33.github.io/site-marcella-fisioterapia/sitemap.xml
