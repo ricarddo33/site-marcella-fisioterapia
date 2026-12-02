@@ -171,7 +171,7 @@ def header():
     links = "".join(f'<a href="{{H}}{h}">{t}</a>' for h, t in NAV)
     return f"""<header class="top">
   <div class="wrap">
-    <a class="logo" href="{{H}}#inicio" aria-label="{NAME}, página inicial"><img class="mark" src="{{P}}imagens/logo-monograma-escuro.png" alt="" width="60" height="34" aria-hidden="true"><span>{NAME}</span><img class="wordmark" src="{{P}}imagens/logo-horizontal-escuro.png" alt="" width="806" height="260" aria-hidden="true"></a>
+    <a class="logo" href="{{H}}#inicio" aria-label="{NAME}, página inicial"><img class="mark" src="{{P}}imagens/logo-monograma-escuro.png" alt="" width="60" height="34" aria-hidden="true"><span>{NAME}</span></a>
     <nav aria-label="Principal">{links}<a class="btn" href="{WA_GENERIC}" target="_blank" rel="noopener">Agendar</a></nav>
   </div>
 </header>

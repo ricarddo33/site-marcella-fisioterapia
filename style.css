@@ -32,7 +32,6 @@ header.top{position:static;background:var(--bg);border-bottom:1px solid var(--li
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.1rem;text-decoration:none}
 .logo .mark{display:block;height:34px;width:auto}
-.logo .wordmark{display:none}
 .mono{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-size:.9rem;letter-spacing:.5px}
 nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted)}
@@ -233,10 +232,10 @@ footer.site .legal{margin-top:30px;padding-top:20px;border-top:1px solid var(--l
 /* ---------- celular: cabecalho limpo, sem menu fixo, WhatsApp so o icone ---------- */
 @media(max-width:700px){
   header.top{position:static;backdrop-filter:none}
-  header.top .wrap{height:auto;padding-top:10px;padding-bottom:10px;justify-content:center}
+  header.top .wrap{height:64px}
   html{scroll-padding-top:12px}
-  .logo span,.logo .mark,header.top nav{display:none}
-  .logo .wordmark{display:block;width:230px;height:auto}
+  .logo span{display:none}
+  .logo .mark{height:42px}
   .wa{font-size:0;gap:0;width:58px;height:58px;padding:0;border-radius:50%}
   .wa .ico{width:30px;height:30px}
 }
