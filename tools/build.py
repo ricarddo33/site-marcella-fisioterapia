@@ -18,6 +18,7 @@ IG = "https://www.instagram.com/marcellaf_fisioterapia/"
 MAPS = "https://www.google.com/maps/place/Fisioterapeuta+Marcella+Fernandes+Motta/data=!4m3!3m2!1s0x2a912c10c8610b45:0x75cccb339618fa2b!12e1"
 REVIEW_LINK = "https://www.google.com/maps/place//data=!4m3!3m2!1s0x2a912c10c8610b45:0x75cccb339618fa2b!12e1?source=g.page.m.kd._&laa=lu-desktop-review-solicitation"
 OG_IMAGE = BASE + "imagens/marcella.jpg"
+LOGO = BASE + "imagens/logo.jpg"
 
 
 REVIEW_LINK_H = REVIEW_LINK.replace("&", "&amp;")
@@ -40,16 +41,61 @@ def optimize_images():
     os.makedirs(orig, exist_ok=True)
     for f in sorted(os.listdir(img)):
         p = os.path.join(img, f)
-        if not (os.path.isfile(p) and f.lower().endswith(".jpg")):
+        if not (os.path.isfile(p) and f.lower().endswith(".jpg")) or f in ("marcella.jpg", "marcella-sentada.jpg", "logo.jpg"):
             continue
         keep = os.path.join(orig, f)
         if not os.path.exists(keep):
             shutil.copy2(p, keep)
         im = Image.open(keep).convert("RGB")
-        w = 900 if f != "marcella.jpg" else 738
+        w = 900
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         im.save(p, "JPEG", quality=80, optimize=True, progressive=True)
+
+
+def _logo_png(src, out, color, pad=0.06):
+    import numpy as np
+    im = Image.open(src).convert("RGB")
+    a = np.asarray(im).astype(float)
+    bg = np.array([112, 134, 111], dtype=float)
+    d = np.sqrt(((a - bg) ** 2).sum(axis=2))
+    alpha = np.clip(d / (d.max() * 0.78), 0, 1)
+    ys, xs = np.where(alpha > 0.12)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    px, py = int((x1 - x0) * pad), int((y1 - y0) * pad)
+    y0, x0 = max(0, y0 - py), max(0, x0 - px)
+    y1, x1 = min(im.height, y1 + py), min(im.width, x1 + px)
+    rgba = np.zeros((y1 - y0, x1 - x0, 4), dtype=np.uint8)
+    rgba[..., 0], rgba[..., 1], rgba[..., 2] = color
+    rgba[..., 3] = (alpha[y0:y1, x0:x1] * 255).astype(np.uint8)
+    out_im = Image.fromarray(rgba, "RGBA")
+    h = 160 if "horizontal" not in out and "selo" not in out else 260
+    out_im = out_im.resize((round(out_im.width * h / out_im.height), h), Image.LANCZOS)
+    out_im.save(out, optimize=True)
+
+
+def prepare_assets():
+    img = os.path.join(ROOT, "imagens")
+    orig = os.path.join(img, "originais")
+    light, dark = (243, 247, 241), (47, 74, 55)
+    for name, src in [("monograma", "logo-monograma.jpeg"), ("selo", "logo-selo.jpeg"), ("horizontal", "logo-horizontal.jpeg")]:
+        _logo_png(os.path.join(orig, src), os.path.join(img, f"logo-{name}-claro.png"), light)
+        _logo_png(os.path.join(orig, src), os.path.join(img, f"logo-{name}-escuro.png"), dark)
+    # fotos
+    for out, src, w in [("marcella.jpg", "foto-consultorio-em-pe.jpeg", 900), ("marcella-sentada.jpg", "foto-consultorio-sentada.jpeg", 900)]:
+        im = Image.open(os.path.join(orig, src)).convert("RGB")
+        if im.width > w:
+            im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+        im.save(os.path.join(img, out), "JPEG", quality=82, optimize=True, progressive=True)
+    # logo para dados estruturados e icones (monograma sobre o verde da marca)
+    sq = Image.open(os.path.join(orig, "logo-selo.jpeg")).convert("RGB").crop((340, 340, 1260, 1260)).resize((512, 512), Image.LANCZOS)
+    sq.save(os.path.join(img, "logo.jpg"), "JPEG", quality=88, optimize=True)
+    mono = Image.open(os.path.join(orig, "logo-monograma.jpeg")).convert("RGB").crop((300, 560, 1300, 1260))
+    side = 1000
+    icon = Image.new("RGB", (side, side), (112, 134, 111))
+    icon.paste(mono, (0, (side - mono.height) // 2))
+    icon.resize((192, 192), Image.LANCZOS).save(os.path.join(ROOT, "favicon.png"), optimize=True)
+    icon.resize((180, 180), Image.LANCZOS).save(os.path.join(ROOT, "apple-touch-icon.png"), optimize=True)
 
 
 def dims(name):
@@ -102,6 +148,8 @@ def head(title, desc, canon, extra_ld, og_type="website"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="192x192" href="{{P}}favicon.png">
+<link rel="apple-touch-icon" href="{{P}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{P}}style.css">
 <script>document.documentElement.classList.add("js")</script>
 {ld}</head>
@@ -114,7 +162,7 @@ def header():
     links = "".join(f'<a href="{{H}}{h}">{t}</a>' for h, t in NAV)
     return f"""<header class="top">
   <div class="wrap">
-    <a class="logo" href="{{H}}#inicio" aria-label="{NAME}, página inicial"><span class="mono" aria-hidden="true">MF</span>{NAME}</a>
+    <a class="logo" href="{{H}}#inicio" aria-label="{NAME}, página inicial"><img class="mark" src="{{P}}imagens/logo-monograma-escuro.png" alt="" width="60" height="34" aria-hidden="true"><span>{NAME}</span></a>
     <nav aria-label="Principal">{links}<a class="btn" href="{WA_GENERIC}" target="_blank" rel="noopener">Agendar</a></nav>
   </div>
 </header>
@@ -127,7 +175,7 @@ def footer():
   <div class="wrap">
     <div class="cols">
       <div>
-        <h4>{NAME}</h4>
+        <img class="flogo" src="{{P}}imagens/logo-horizontal-escuro.png" alt="{NAME}, fisioterapeuta" width="806" height="260" loading="lazy">
         <p>Fisioterapeuta. Fisioterapia domiciliar para idosos na Zona Sul do Rio de Janeiro.<br>{CREFITO}</p>
       </div>
       <div>
@@ -371,6 +419,7 @@ def ld_business():
         "name": f"{NAME} · Fisioterapia domiciliar",
         "url": BASE,
         "image": OG_IMAGE,
+        "logo": LOGO,
         "description": "Fisioterapia domiciliar para idosos na Zona Sul do Rio de Janeiro: prevenção de quedas, mobilidade, equilíbrio e reabilitação.",
         "telephone": PHONE_INTL,
         "medicalSpecialty": "PhysicalTherapy",
@@ -426,6 +475,7 @@ def build_home():
     gal = "".join(
         f'<figure class="reveal d{i + 1}">{img_tag(f, a)}<figcaption>{escape(c)}</figcaption></figure>'
         for i, (f, a, c) in enumerate([
+            ("formatura.jpg", "Marcella Fernandes Motta na formatura em Fisioterapia, com o diploma nas mãos", "Formatura em Fisioterapia, 2011."),
             ("certificado-instituto-beta.jpg", "Marcella segurando o certificado de um curso do Instituto Beta", "Certificado de curso no Instituto Beta, julho de 2025."),
             ("curso-reabilitair.jpg", "Marcella com a equipe de professoras durante curso do Reabilitair", "Curso presencial com a equipe do Reabilitair, junho de 2025."),
             ("atuacao-hospitalar.jpg", "Marcella de jaleco e máscara em plantão hospitalar", "Atuação hospitalar: plantão como fisioterapeuta."),
@@ -541,8 +591,8 @@ def build_home():
 <section class="alt about" id="sobre">
   <div class="wrap">
     <figure class="reveal">
-      {img_tag("formatura.jpg", "Marcella Fernandes Motta na formatura em Fisioterapia, com o diploma nas mãos")}
-      <figcaption>Formatura em Fisioterapia, 2011.</figcaption>
+      {img_tag("marcella-sentada.jpg", "Marcella Fernandes Motta, fisioterapeuta, sorrindo sentada em seu consultório")}
+      <figcaption>Marcella Fernandes Motta · Fisioterapeuta · {CREFITO}</figcaption>
     </figure>
     <div>
       <h2 class="reveal">Sobre mim</h2>
@@ -694,6 +744,7 @@ def build_seo_files():
 
 if __name__ == "__main__":
     optimize_images()
+    prepare_assets()
     build_home()
     for s, p in PAGES.items():
         build_page(s, p)

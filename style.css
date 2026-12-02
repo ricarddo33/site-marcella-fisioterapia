@@ -27,6 +27,7 @@ section{padding:84px 0}
 header.top{position:sticky;top:0;z-index:20;background:rgba(246,248,244,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.1rem;text-decoration:none}
+.logo .mark{display:block;height:34px;width:auto}
 .mono{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-size:.9rem;letter-spacing:.5px}
 nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.95rem}
 nav a{text-decoration:none;color:var(--muted)}
@@ -174,6 +175,7 @@ blockquote.rev footer b{color:var(--ink)}
 .contact strong{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
 footer.site{padding:44px 0 100px;color:var(--muted);font-size:.92rem;background:var(--bg)}
 footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer.site .flogo{display:block;width:210px;height:auto;margin:0 0 14px}
 footer.site h4{margin:0 0 10px;font-family:var(--serif);color:var(--ink);font-size:1.05rem}
 footer.site ul{list-style:none;margin:0;padding:0}
 footer.site li{margin:6px 0}
