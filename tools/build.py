@@ -145,9 +145,8 @@ def head(title, desc, canon, extra_ld, og_type="website"):
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="{{P}}fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{P}}fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="192x192" href="{{P}}favicon.png">
 <link rel="apple-touch-icon" href="{{P}}apple-touch-icon.png">
 <link rel="stylesheet" href="{{P}}style.css">
@@ -191,7 +190,7 @@ def footer():
         </ul>
       </div>
     </div>
-    <div class="legal"><span>© {datetime.date.today().year} {NAME} · Fisioterapeuta · {CREFITO}</span><span>As informações do site são educativas e não substituem consulta ou avaliação individual.</span></div>
+    <div class="legal"><span>© {datetime.date.today().year} {NAME} · Fisioterapeuta · {CREFITO}</span><span><a href="{{P}}privacidade/">Política de privacidade</a> · As informações do site são educativas e não substituem consulta ou avaliação individual.</span></div>
   </div>
 </footer>
 <a class="btn wa" href="{WA_GENERIC}" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">{WA_ICON}WhatsApp</a>
@@ -724,6 +723,47 @@ def build_page(slug, p):
     write(f"{slug}/index.html", finish(body, 1))
 
 
+def build_privacy():
+    url = BASE + "privacidade/"
+    title = "Política de privacidade | " + NAME
+    desc = "Como este site trata dados pessoais: não usa cookies de rastreamento, não guarda respostas do teste e só compartilha informações quando você escolhe falar pelo WhatsApp."
+    sections = [
+        ("Quem é responsável", [
+            f"Este site é de {NAME}, fisioterapeuta ({CREFITO}). Para qualquer pedido sobre dados pessoais, fale pelo WhatsApp {PHONE_DISPLAY}.",
+        ]),
+        ("O que o site coleta", [
+            "O site não tem formulário de cadastro, não usa cookies de publicidade nem de rastreamento e não usa ferramentas de estatística de visitas.",
+            "As fontes e as imagens são hospedadas junto com o site, sem chamadas ao Google Fonts.",
+        ]),
+        ("Teste \"Seu familiar precisa de fisioterapia?\"", [
+            "As respostas ficam apenas no seu navegador e não são enviadas nem guardadas pelo site. Se você tocar em \"Enviar resultado para a Marcella\", o WhatsApp abre com uma mensagem pronta, que só é enviada se você decidir enviá-la.",
+        ]),
+        ("Serviços de terceiros", [
+            "Ao tocar em um botão de WhatsApp, você sai do site e passa a seguir os termos e a política de privacidade do WhatsApp.",
+            "Os vídeos só são carregados do Instagram depois que você toca neles. A partir desse momento, o Instagram pode usar cookies e coletar dados segundo a política dele. Links para o Instagram e para o perfil do Google também levam a sites de terceiros.",
+            "O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, para fins de segurança e funcionamento.",
+        ]),
+        ("Seus direitos", [
+            "Conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir informação, correção ou exclusão dos dados pessoais que a Marcella tenha recebido de você, por exemplo em uma conversa de WhatsApp. Basta pedir pelo mesmo canal.",
+        ]),
+        ("Atualizações", [
+            f"Última atualização: {datetime.date.today().strftime('%d/%m/%Y')}. Se o site passar a usar outra ferramenta que trate dados pessoais, esta página será atualizada.",
+        ]),
+    ]
+    secs = "".join(f"<h2>{escape(h)}</h2>" + "".join(f"<p>{escape(t)}</p>" for t in ps) for h, ps in sections)
+    body = f"""{head(title, desc, url, [ld_breadcrumb([("Início", BASE), ("Política de privacidade", url)])])}{header()}
+<main id="conteudo">
+<div class="phero"><div class="wrap">
+  <div class="crumbs" role="navigation" aria-label="Você está em"><a href="{{H}}">Início</a> › Política de privacidade</div>
+  <h1>Política de privacidade</h1>
+  <p class="lead">Este site foi feito para informar e facilitar o contato. Ele coleta o mínimo possível.</p>
+</div></div>
+<section><div class="wrap"><article style="max-width:760px">{secs}</article></div></section>
+</main>
+{footer()}"""
+    write("privacidade/index.html", finish(body, 1))
+
+
 def build_404():
     body = f"""{head("Página não encontrada | " + NAME, "Página não encontrada.", BASE, []).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">')}{header()}
 <main id="conteudo"><section><div class="wrap center"><h1 style="font-size:2.4rem">Página não encontrada</h1><p class="lead">O endereço não existe ou foi movido.</p><div class="btns" style="justify-content:center"><a class="btn" href="{{P}}">Voltar ao início</a></div></div></section></main>
@@ -733,7 +773,7 @@ def build_404():
 
 
 def build_seo_files():
-    urls = [(BASE, "1.0")] + [(BASE + s + "/", "0.8") for s in PAGES]
+    urls = [(BASE, "1.0")] + [(BASE + s + "/", "0.8") for s in PAGES] + [(BASE + "privacidade/", "0.3")]
     x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u, pr in urls:
         x += f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n"
@@ -748,6 +788,7 @@ if __name__ == "__main__":
     build_home()
     for s, p in PAGES.items():
         build_page(s, p)
+    build_privacy()
     build_404()
     build_seo_files()
     print("ok:", ["index.html"] + [s + "/index.html" for s in PAGES] + ["404.html", "sitemap.xml", "robots.txt"])
