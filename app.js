@@ -38,7 +38,7 @@
       var box = b.parentNode, f = document.createElement("iframe");
       f.src = "https://www.instagram.com/reel/" + b.getAttribute("data-id") + "/embed/";
       f.title = b.getAttribute("data-title") || "Vídeo do Instagram";
-      f.loading = "lazy"; f.allow = "encrypted-media; fullscreen"; f.allowFullscreen = true;
+      f.loading = "lazy"; f.allow = "encrypted-media; fullscreen";
       box.innerHTML = ""; box.appendChild(f);
     });
   });

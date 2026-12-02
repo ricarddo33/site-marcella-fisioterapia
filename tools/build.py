@@ -132,6 +132,8 @@ def head(title, desc, canon, extra_ld, og_type="website"):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <link rel="canonical" href="{canon}">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.instagram.com; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="{NAME}">
 <meta name="geo.region" content="BR-RJ">
@@ -616,7 +618,7 @@ def build_home():
     <h2 class="reveal">Veja o atendimento em movimento</h2>
     <p class="lead reveal">Exercícios reais, do perfil da Marcella no Instagram. Toque para assistir.</p>
     <div class="vgrid">{vids}</div>
-    <p class="vnote">Ao tocar em um vídeo, ele é carregado do Instagram. <a href="{IG}" target="_blank" rel="noopener">Ver todos os vídeos no Instagram</a>.</p>
+    <p class="vnote">Ao tocar em um vídeo, você carrega conteúdo do Instagram, que pode usar cookies próprios (veja a <a href="{{P}}privacidade/">política de privacidade</a>). <a href="{IG}" target="_blank" rel="noopener">Ver todos os vídeos no Instagram</a>.</p>
   </div>
 </section>
 
@@ -735,8 +737,19 @@ def build_privacy():
             "O site não tem formulário de cadastro, não usa cookies de publicidade nem de rastreamento e não usa ferramentas de estatística de visitas.",
             "As fontes e as imagens são hospedadas junto com o site, sem chamadas ao Google Fonts.",
         ]),
+        ("Cookies", [
+            "O site em si não grava cookies. Por isso não exibe aviso de cookies. Os únicos cookies possíveis vêm de serviços de terceiros que você escolhe abrir, descritos mais abaixo (vídeos do Instagram e WhatsApp).",
+        ]),
         ("Teste \"Seu familiar precisa de fisioterapia?\"", [
             "As respostas ficam apenas no seu navegador e não são enviadas nem guardadas pelo site. Se você tocar em \"Enviar resultado para a Marcella\", o WhatsApp abre com uma mensagem pronta, que só é enviada se você decidir enviá-la.",
+            "Atenção: as respostas descrevem a saúde e a mobilidade de uma pessoa. Se você enviar a mensagem, está compartilhando essas informações com a Marcella por vontade própria, para receber orientação e agendar uma avaliação. Envie apenas o que se sentir à vontade para compartilhar.",
+        ]),
+        ("Para que usamos os dados e em que base legal", [
+            "A única finalidade é responder ao seu contato, esclarecer dúvidas e agendar uma avaliação fisioterapêutica, a pedido de quem escreve. A base legal é o seu consentimento ao enviar a mensagem e a realização de procedimentos preliminares a um atendimento que você solicitou (LGPD, art. 7º, incisos I e V; para dados de saúde, art. 11, inciso I).",
+            "Os dados não são vendidos, não são usados para publicidade e não são compartilhados com outras empresas.",
+        ]),
+        ("Por quanto tempo guardamos", [
+            "As mensagens ficam na conversa de WhatsApp da Marcella pelo tempo necessário para o atendimento e para o cumprimento de obrigações profissionais. Se você pedir exclusão, ela atende o pedido, ressalvados os registros que a lei ou as normas da profissão exigem manter.",
         ]),
         ("Serviços de terceiros", [
             "Ao tocar em um botão de WhatsApp, você sai do site e passa a seguir os termos e a política de privacidade do WhatsApp.",
@@ -744,7 +757,8 @@ def build_privacy():
             "O site é hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, para fins de segurança e funcionamento.",
         ]),
         ("Seus direitos", [
-            "Conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir informação, correção ou exclusão dos dados pessoais que a Marcella tenha recebido de você, por exemplo em uma conversa de WhatsApp. Basta pedir pelo mesmo canal.",
+            "Conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir confirmação de que tratamos seus dados, acesso, correção, anonimização ou exclusão, e a revogação do consentimento. Basta pedir pelo WhatsApp acima, e a resposta será dada em até 15 dias.",
+            "Se achar que seus dados foram tratados de forma inadequada, você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).",
         ]),
         ("Atualizações", [
             f"Última atualização: {datetime.date.today().strftime('%d/%m/%Y')}. Se o site passar a usar outra ferramenta que trate dados pessoais, esta página será atualizada.",
