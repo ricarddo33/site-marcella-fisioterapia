@@ -39,7 +39,17 @@
       f.src = "https://www.instagram.com/reel/" + b.getAttribute("data-id") + "/embed/";
       f.title = b.getAttribute("data-title") || "Vídeo do Instagram";
       f.loading = "lazy"; f.allow = "encrypted-media; fullscreen";
-      box.innerHTML = ""; box.appendChild(f);
+      var id = b.getAttribute("data-id");
+      box.innerHTML = ""; box.classList.add("loading"); box.appendChild(f);
+      f.addEventListener("load", function () { f.classList.add("ready"); box.classList.remove("loading"); });
+      setTimeout(function () {
+        if (box.classList.contains("loading")) {
+          var a = document.createElement("a");
+          a.className = "fallback"; a.href = "https://www.instagram.com/reel/" + id + "/";
+          a.target = "_blank"; a.rel = "noopener"; a.textContent = "Não carregou? Abrir no Instagram";
+          box.appendChild(a);
+        }
+      }, 15000);
     });
   });
 
