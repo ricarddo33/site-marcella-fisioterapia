@@ -8,6 +8,14 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://ricarddo33.github.io/site-marcella-fisioterapia/"
 TODAY = datetime.date.today().isoformat()
+import hashlib
+
+
+def _h(f):
+    return hashlib.md5(open(os.path.join(ROOT, f), "rb").read()).hexdigest()[:8]
+
+
+ASSET_V = {"style.css": _h("style.css"), "app.js": _h("app.js")}
 
 NAME = "Marcella Fernandes Motta"
 PHONE_DISPLAY = "(21) 98419-8884"
@@ -151,7 +159,7 @@ def head(title, desc, canon, extra_ld, og_type="website"):
 <link rel="preload" href="{{P}}fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" sizes="192x192" href="{{P}}favicon.png">
 <link rel="apple-touch-icon" href="{{P}}apple-touch-icon.png">
-<link rel="stylesheet" href="{{P}}style.css">
+<link rel="stylesheet" href="{{P}}style.css?v={ASSET_V['style.css']}">
 <script>document.documentElement.classList.add("js")</script>
 {ld}</head>
 <body>
@@ -196,7 +204,7 @@ def footer():
   </div>
 </footer>
 <a class="btn wa" href="{WA_GENERIC}" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">{WA_ICON}WhatsApp</a>
-<script src="{{P}}app.js" defer></script>
+<script src="{{P}}app.js?v={ASSET_V['app.js']}" defer></script>
 </body>
 </html>
 """
